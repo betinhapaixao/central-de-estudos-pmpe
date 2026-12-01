@@ -1,0 +1,6 @@
+# Central de Estudos | PMPE
+
+- [x] Criar identidade visual e painel adaptado a computador e celular.
+- [x] Criar telas de cronograma, registros, questões, metas, redações e desempenho.
+- [x] Criar tela visual de acesso, sem autenticação ou conexão externa.
+- [x] Verificar navegação, interações e salvar alterações.
