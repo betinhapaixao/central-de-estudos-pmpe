@@ -37,7 +37,7 @@
               <th>QUESTÕES</th>
               <th>ACERTOS</th>
               <th>APROVEITAMENTO</th>
-              <th>AÇÕES</th>
+             <th>TESTE EXCLUIR</th>
             </tr>
           </thead>
 
