@@ -1191,10 +1191,65 @@ export function StudyApp({ view }: { view: View }) {
         />
       </label>
 
-      <label className="field full">
-        Tema
-        <input name="theme" required maxLength={180} />
-      </label>
+     
+<label className="field full">
+  Tema da redação
+  <select name="theme" required defaultValue="">
+    <option value="" disabled>
+      Selecione um tema
+    </option>
+    <option>O papel da Polícia Militar na segurança pública</option>
+    <option>Os desafios da segurança pública no Brasil</option>
+    <option>A importância dos direitos humanos na atividade policial</option>
+    <option>O combate à violência contra a mulher</option>
+    <option>O enfrentamento ao racismo no Brasil</option>
+    <option>A violência urbana e seus impactos sociais</option>
+    <option>O combate ao tráfico de drogas</option>
+    <option>A influência das drogas na criminalidade</option>
+    <option>O papel da família na prevenção da violência</option>
+    <option>A importância da educação na redução da criminalidade</option>
+    <option>O combate à violência contra crianças e adolescentes</option>
+    <option>Os desafios do sistema prisional brasileiro</option>
+    <option>A ressocialização de pessoas privadas de liberdade</option>
+    <option>O papel da tecnologia no combate ao crime</option>
+    <option>Os riscos da disseminação de notícias falsas</option>
+    <option>Os impactos das redes sociais na sociedade</option>
+    <option>A importância da ética no serviço público</option>
+    <option>A corrupção e seus impactos na sociedade</option>
+    <option>A valorização dos profissionais de segurança pública</option>
+    <option>A saúde mental dos profissionais de segurança pública</option>
+    <option>A importância do preparo físico e psicológico na atividade policial</option>
+    <option>O uso responsável da força na atividade policial</option>
+    <option>A violência doméstica e seus desafios de enfrentamento</option>
+    <option>O feminicídio como problema social</option>
+    <option>A proteção dos idosos na sociedade brasileira</option>
+    <option>O combate à intolerância religiosa</option>
+    <option>A inclusão social das pessoas com deficiência</option>
+    <option>Os desafios da mobilidade urbana no Brasil</option>
+    <option>A preservação do meio ambiente e a segurança pública</option>
+    <option>O combate aos crimes ambientais</option>
+    <option>A importância da cidadania e da participação social</option>
+    <option>Desigualdade social e criminalidade no Brasil</option>
+    <option>O papel do Estado na garantia dos direitos fundamentais</option>
+    <option>A importância da disciplina na formação policial</option>
+    <option>A atuação policial em situações de crise</option>
+    <option>O combate à violência nas escolas</option>
+    <option>Os desafios da proteção de crianças no ambiente digital</option>
+    <option>O impacto da inteligência artificial na segurança pública</option>
+    <option>A importância da investigação e da prevenção criminal</option>
+    <option>O policiamento comunitário como estratégia de segurança</option>
+    <option>A segurança pública e os desafios das grandes cidades</option>
+    <option>O combate ao crime organizado no Brasil</option>
+    <option>A importância da educação no trânsito</option>
+    <option>A violência no trânsito e suas consequências</option>
+    <option>O papel da juventude na transformação social</option>
+    <option>Os desafios do combate à exploração sexual infantil</option>
+    <option>A importância da transparência na administração pública</option>
+    <option>A atuação das forças de segurança em situações de calamidade</option>
+    <option>O combate à discriminação e à intolerância</option>
+    <option>Os desafios da segurança pública em Pernambuco</option>
+  </select>
+</label>
 
       <label className="field full">
         Texto da redação
