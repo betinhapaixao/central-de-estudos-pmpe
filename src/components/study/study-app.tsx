@@ -47,7 +47,11 @@
               const accuracy = total
                 ? Math.round((record.correct / total) * 100)
                 : 0;
-
+return (
+  <div style={{ color: "red", fontSize: 24 }}>
+    TESTE DA TABELA
+  </div>
+);
               return (
                 <tr key={record.id}>
                   <td className="text-muted-foreground">
