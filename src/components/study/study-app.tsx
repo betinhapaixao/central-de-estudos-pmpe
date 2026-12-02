@@ -37,7 +37,7 @@ import {
 } from "@/components/ui/dialog";
 import { useStudy } from "./study-context";
 import { supabase } from "@/integrations/supabase/client";
-import { subjects, summarize, formatHours } from "@/lib/study-data";
+import { subjects, scheduleSubjects, summarize, formatHours } from "@/lib/study-data";
 
 export type View =
   | "dashboard"
@@ -1116,13 +1116,16 @@ export function StudyApp({ view }: { view: View }) {
           </DialogDescription>
 
           <form onSubmit={save} className="form-grid">
-            {(modal === "record" || modal === "session") && (
-              <label className="field full">
-                Disciplina
-                <select name="subject" required>
-                  {subjects.map((subject) => (
-                    <option key={subject}>{subject}</option>
-                  ))}
+           {(modal === "record" || modal === "session") && (
+  <label className="field full">
+    Disciplina
+    <select name="subject" required>
+      {(modal === "session" ? scheduleSubjects : subjects).map((s) => (
+        <option key={s}>{s}</option>
+      ))}
+    </select>
+  </label>
+)}
                 </select>
               </label>
             )}
