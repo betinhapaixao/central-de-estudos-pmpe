@@ -146,6 +146,7 @@ export type Database = {
       study_schedule: {
         Row: {
           created_at: string | null
+          done: boolean
           duration_minutes: number | null
           id: string
           start_time: string | null
@@ -156,6 +157,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string | null
+          done?: boolean
           duration_minutes?: number | null
           id?: string
           start_time?: string | null
@@ -165,6 +167,7 @@ export type Database = {
         }
         Update: {
           created_at?: string | null
+          done?: boolean
           duration_minutes?: number | null
           id?: string
           start_time?: string | null
