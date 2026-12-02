@@ -582,7 +582,7 @@ export function StudyApp({ view }: { view: View }) {
            
 <div>
   {view === "dashboard" && (
-    <div className="eyebrow">FOCO NA MISSÃO, ESTUDANTE</div>
+    <div className="eyebrow">Sonhar, estudar, pertencer</div>
   )}
   <h1>{titles[view]}</h1>
   <p>{descriptions[view]}</p>
