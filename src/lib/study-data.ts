@@ -71,7 +71,6 @@ export const scheduleSubjects = [
   ...subjects,
   "Redação",
 ];
-];
 export function summarize(records: StudyRecord[]) {
   const minutes = records.reduce((sum, r) => sum + r.minutes, 0);
   const correct = records.reduce((sum, r) => sum + r.correct, 0);
