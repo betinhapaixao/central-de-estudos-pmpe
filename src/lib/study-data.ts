@@ -64,6 +64,13 @@ export const subjects = [
   "Direito Penal",
   "História de Pernambuco",
   "Direitos Humanos",
+  "Informática",
+];
+
+export const scheduleSubjects = [
+  ...subjects,
+  "Redação",
+];
 ];
 export function summarize(records: StudyRecord[]) {
   const minutes = records.reduce((sum, r) => sum + r.minutes, 0);
