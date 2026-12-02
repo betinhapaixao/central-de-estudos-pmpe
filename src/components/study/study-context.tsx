@@ -19,6 +19,7 @@ type Essay = {
 
 type Session = {
   id: number;
+  databaseId: string;
   day: number;
   subject: string;
   time: string;
@@ -31,8 +32,8 @@ type StudyState = {
   essays: Essay[];
   addEssay: (essay: Omit<Essay, "id">) => Promise<void>;
   sessions: Session[];
-  toggleSession: (id: number) => void;
-  addSession: (session: Omit<Session, "id" | "done">) => Promise<void>;
+  toggleSession: (id: number) => Promise<void>;
+  addSession: (session: Omit<Session, "id" | "databaseId" | "done">) => Promise<void>;
   dailyGoal: number;
   weeklyGoal: number;
   setGoals: (daily: number, weekly: number) => void;
@@ -103,16 +104,18 @@ function mapSession(row: {
   subject: string;
   start_time: string | null;
   duration_minutes: number | null;
+  done: boolean | null;
 }): Session {
   const start = row.start_time?.slice(0, 5) ?? "08:00";
   const duration = row.duration_minutes ?? 60;
 
   return {
     id: numericId(row.id),
+    databaseId: row.id,
     day: row.weekday,
     subject: row.subject,
     time: `${start} – ${addMinutesToTime(start, duration)}`,
-    done: false,
+    done: row.done ?? false,
   };
 }
 
@@ -137,7 +140,6 @@ export function StudyProvider({ children }: { children: ReactNode }) {
   const [dailyGoal, setDailyGoal] = useState(3);
   const [weeklyGoal, setWeeklyGoal] = useState(18);
 
-  // Identifica o usuário autenticado.
   useEffect(() => {
     let active = true;
 
@@ -174,7 +176,6 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Carrega somente os dados do usuário conectado.
   useEffect(() => {
     if (!authReady) return;
 
@@ -318,7 +319,9 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     setEssays((previous) => [mapEssay(data), ...previous]);
   }
 
-  async function addSession(session: Omit<Session, "id" | "done">) {
+  async function addSession(
+    session: Omit<Session, "id" | "databaseId" | "done">
+  ) {
     if (!userId) {
       showSaveError("a sessão do cronograma", "Usuário não autenticado");
       return;
@@ -349,6 +352,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
         subject: session.subject,
         start_time: start,
         duration_minutes: duration,
+        done: false,
       })
       .select("*")
       .single();
@@ -361,12 +365,36 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     setSessions((previous) => [...previous, mapSession(data)]);
   }
 
-  function toggleSession(id: number) {
+  async function toggleSession(id: number) {
+    const currentUserId = userId;
+
+    if (!currentUserId) {
+      showSaveError("a conclusão do estudo", "Usuário não autenticado");
+      return;
+    }
+
+    const session = sessions.find((item) => item.id === id);
+
+    if (!session) return;
+
+    const nextDone = !session.done;
+
+    const { error } = await supabase
+      .from("study_schedule")
+      .update({ done: nextDone })
+      .eq("id", session.databaseId)
+      .eq("user_id", currentUserId);
+
+    if (error) {
+      showSaveError("a conclusão do estudo", error);
+      return;
+    }
+
     setSessions((previous) =>
-      previous.map((session) =>
-        session.id === id
-          ? { ...session, done: !session.done }
-          : session
+      previous.map((item) =>
+        item.id === id
+          ? { ...item, done: nextDone }
+          : item
       )
     );
   }
