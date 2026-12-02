@@ -770,8 +770,7 @@ export function StudyApp({ view }: { view: View }) {
               </div>
 
               <p className="text-xs text-muted-foreground mb-5">
-                Os horários cadastrados ficam salvos na sua conta. A marcação
-                de conclusão das sessões ainda é temporária.
+                Os horários cadastrados ficam salvos na sua conta. Os horários e a conclusão das sessões ficam salvos na sua conta.
               </p>
 
               <div className="week-grid">
