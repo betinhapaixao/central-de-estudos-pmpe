@@ -365,46 +365,49 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     setSessions((previous) => [...previous, mapSession(data)]);
   }
 
-  async function toggleSession(id: number) {
-    console.log("CLIQUE NA SESSÃO:", id);
-    const currentUserId = userId;
+async function toggleSession(id: number) {
+  console.log("1 - FUNÇÃO INICIADA:", id);
 
-    if (!currentUserId) {
-      showSaveError("a conclusão do estudo", "Usuário não autenticado");
-      return;
-    }
+  const currentUserId = userId;
 
-    const session = sessions.find((item) => item.id === id);
-
-    if (!session) return;
-
-    const nextDone = !session.done;
-
-    const { error } = await supabase
-      .from("study_schedule")
-      .update({ done: nextDone })
-      .eq("id", session.databaseId)
-      .eq("user_id", currentUserId);
-    console.log("RESULTADO DA ATUALIZAÇÃO:", {
-  databaseId: session.databaseId,
-  userId: currentUserId,
-  nextDone,
-  error,
-});
-
-    if (error) {
-      showSaveError("a conclusão do estudo", error);
-      return;
-    }
-
-    setSessions((previous) =>
-      previous.map((item) =>
-        item.id === id
-          ? { ...item, done: nextDone }
-          : item
-      )
-    );
+  if (!currentUserId) {
+    showSaveError("a conclusão do estudo", "Usuário não autenticado");
+    return;
   }
+
+  const session = sessions.find((item) => item.id === id);
+
+  console.log("2 - SESSÃO ENCONTRADA:", session);
+
+  if (!session) return;
+
+  const nextDone = !session.done;
+
+  console.log("3 - VAI ATUALIZAR:", {
+    databaseId: session.databaseId,
+    currentUserId,
+    nextDone,
+  });
+
+  const { error } = await supabase
+    .from("study_schedule")
+    .update({ done: nextDone })
+    .eq("id", session.databaseId)
+    .eq("user_id", currentUserId);
+
+  console.log("4 - RESPOSTA DO SUPABASE:", error);
+
+  if (error) {
+    showSaveError("a conclusão do estudo", error);
+    return;
+  }
+
+  setSessions((previous) =>
+    previous.map((item) =>
+      item.id === id ? { ...item, done: nextDone } : item
+    )
+  );
+}
 
   function setGoals(daily: number, weekly: number) {
     setDailyGoal(daily);
