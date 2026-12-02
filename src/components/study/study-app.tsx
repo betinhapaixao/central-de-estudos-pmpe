@@ -1749,15 +1749,16 @@ function RecordsTable({
                   </td>
 
                   <td>
-                    <Button
+                    <<Button
   type="button"
   variant="ghost"
   size="sm"
-  className="text-destructive hover:text-destructive"
-  aria-label={`Excluir registro de ${record.subject}`}
-  title="Excluir registro"
+  className="text-destructive hover:text-destructive font-semibold"
   onClick={() => handleDelete(record.id)}
 >
+  <Trash2 size={16} />
+  <span>Excluir</span>
+</Button>
   <Trash2 size={16} />
   <span>Excluir</span>
 </Button>
