@@ -1194,7 +1194,7 @@ export function StudyApp({ view }: { view: View }) {
      
 <label className="field full">
   Tema da redação
-  <select name="theme" required defaultValue="">
+  <select key="essay-theme-select" name="theme" required defaultValue="">
     <option value="" disabled>
       Selecione um tema
     </option>
