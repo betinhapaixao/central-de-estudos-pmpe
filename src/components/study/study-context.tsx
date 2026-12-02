@@ -55,7 +55,7 @@ function numericId(id: string): number {
 }
 
 function addMinutesToTime(time: string, minutes: number): string {
-  const [hours, mins] = time.slice(0, 5).split(":").map(Number);
+  const [hours = 0, mins = 0] = time.slice(0, 5).split(":").map(Number);
   const total = (hours * 60 + mins + minutes) % 1440;
 
   const newHours = Math.floor(total / 60);
@@ -200,6 +200,8 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     setSessions([]);
 
     async function loadData() {
+      if (!userId) return;
+
       const [
         recordsResult,
         essaysResult,
@@ -373,8 +375,8 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     let duration = 60;
 
     if (times[0] && times[1]) {
-      const [startHour, startMinute] = times[0].split(":").map(Number);
-      const [endHour, endMinute] = times[1].split(":").map(Number);
+      const [startHour = 0, startMinute = 0] = times[0].split(":").map(Number);
+      const [endHour = 0, endMinute = 0] = times[1].split(":").map(Number);
 
       duration =
         endHour * 60 +
@@ -445,6 +447,8 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     if (!userId) return;
 
     async function saveGoals() {
+      if (!userId) return;
+
       const { data: existing, error: searchError } = await supabase
         .from("study_goals")
         .select("id")

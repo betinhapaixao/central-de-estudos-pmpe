@@ -792,7 +792,7 @@ export function StudyApp({ view }: { view: View }) {
                       }`}
                     >
                       {day}
-                      <span>{formatShortDate(weekDates[index])}</span>
+                      <span>{weekDates[index] && formatShortDate(weekDates[index])}</span>
                     </h2>
 
                     {study.sessions
@@ -1749,19 +1749,16 @@ function RecordsTable({
                   </td>
 
                   <td>
-                    <<Button
-  type="button"
-  variant="ghost"
-  size="sm"
-  className="text-destructive hover:text-destructive font-semibold"
-  onClick={() => handleDelete(record.id)}
->
-  <Trash2 size={16} />
-  <span>Excluir</span>
-</Button>
-  <Trash2 size={16} />
-  <span>Excluir</span>
-</Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="text-destructive hover:text-destructive font-semibold"
+                      onClick={() => handleDelete(record.id)}
+                    >
+                      <Trash2 size={16} />
+                      <span>Excluir</span>
+                    </Button>
                   </td>
                 </tr>
               );
