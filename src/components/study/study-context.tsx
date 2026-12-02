@@ -385,6 +385,12 @@ export function StudyProvider({ children }: { children: ReactNode }) {
       .update({ done: nextDone })
       .eq("id", session.databaseId)
       .eq("user_id", currentUserId);
+    console.log("RESULTADO DA ATUALIZAÇÃO:", {
+  databaseId: session.databaseId,
+  userId: currentUserId,
+  nextDone,
+  error,
+});
 
     if (error) {
       showSaveError("a conclusão do estudo", error);
