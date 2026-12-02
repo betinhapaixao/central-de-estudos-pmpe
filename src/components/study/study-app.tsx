@@ -579,13 +579,22 @@ export function StudyApp({ view }: { view: View }) {
 
         <main className="main-content">
           <div className="page-heading">
-            <div>
-              {view === "dashboard" && (
-                <div className="eyebrow">FOCO NA MISSÃO, ESTUDANTE</div>
-              )}
-              <h1>{titles[view]}</h1>
-              <p>{descriptions[view]}</p>
-            </div>
+           
+<div>
+  {view === "dashboard" && (
+    <div className="eyebrow">FOCO NA MISSÃO, ESTUDANTE</div>
+  )}
+  <h1>{titles[view]}</h1>
+  <p>{descriptions[view]}</p>
+
+  {view === "dashboard" &&
+    currentUser?.id === "aaeade01-e6e5-4812-bec1-d84000c94068" && (
+      <div className="personal-message">
+        Acredito em você !! Você Consegue 🤍
+      </div>
+    )}
+</div>
+
 
             {view !== "login" && (
               <Button onClick={() => setModal(action)}>
