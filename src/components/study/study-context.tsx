@@ -1,96 +1,129 @@
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
-import { supabase } from "@/integrations/supabase/client";
-import type { StudyRecord } from "@/lib/study-data";
+    }
 
-type Essay = {
-  id: number;
-  theme: string;
-  date: string;
-  score: number;
-  text: string;
-};
+    const { data, error } = await supabase
+      .from("study_schedule")
+      .insert({
+        user_id: userId,
+        weekday: session.day,
+        subject: session.subject,
+        start_time: start,
+        duration_minutes: duration,
+        done: false,
+      })
+      .select("*")
+      .single();
 
-type Session = {
-  id: number;
-  databaseId: string;
-  day: number;
-  subject: string;
-  time: string;
-  done: boolean;
-};
+    if (error || !data) {
+      showSaveError("a sessão do cronograma", error);
+      return;
+    }
 
-type StudyState = {
-  records: StudyRecord[];
-  addRecord: (record: Omit<StudyRecord, "id">) => Promise<void>;
-  deleteRecord: (recordId: number) => Promise<void>;
-  essays: Essay[];
-  addEssay: (essay: Omit<Essay, "id">) => Promise<void>;
-  sessions: Session[];
-  toggleSession: (id: number) => Promise<void>;
-  addSession: (
-    session: Omit<Session, "id" | "databaseId" | "done">
-  ) => Promise<void>;
-  dailyGoal: number;
-  weeklyGoal: number;
-  setGoals: (daily: number, weekly: number) => void;
-};
-
-const StudyContext = createContext<StudyState | null>(null);
-
-function numericId(id: string): number {
-  let hash = 7;
-
-  for (let i = 0; i < id.length; i++) {
-    hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+    setSessions((previous) => [...previous, mapSession(data)]);
   }
 
-  return hash || 1;
+  // Atualiza a conclusão no Supabase e na tela.
+  async function toggleSession(id: number) {
+    const currentUserId = userId;
+
+    if (!currentUserId) {
+      showSaveError("a conclusão do estudo", "Usuário não autenticado");
+      return;
+    }
+
+    const session = sessions.find((item) => item.id === id);
+
+    if (!session) return;
+
+    const nextDone = !session.done;
+
+    const { error } = await supabase
+      .from("study_schedule")
+      .update({ done: nextDone })
+      .eq("id", session.databaseId)
+      .eq("user_id", currentUserId);
+
+    if (error) {
+      showSaveError("a conclusão do estudo", error);
+      return;
+    }
+
+    setSessions((previous) =>
+      previous.map((item) =>
+        item.id === id ? { ...item, done: nextDone } : item
+      )
+    );
+  }
+
+  function setGoals(daily: number, weekly: number) {
+    setDailyGoal(daily);
+    setWeeklyGoal(weekly);
+
+    if (!userId) return;
+
+    async function saveGoals() {
+      const { data: existing, error: searchError } = await supabase
+        .from("study_goals")
+        .select("id")
+        .eq("user_id", userId)
+        .order("updated_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (searchError) {
+        showSaveError("as metas", searchError);
+        return;
+      }
+
+      const values = {
+        daily_hours: daily,
+        weekly_hours: weekly,
+        updated_at: new Date().toISOString(),
+      };
+
+      if (existing) {
+        const { error } = await supabase
+          .from("study_goals")
+          .update(values)
+          .eq("id", existing.id)
+          .eq("user_id", userId);
+
+        if (error) showSaveError("as metas", error);
+      } else {
+        const { error } = await supabase
+          .from("study_goals")
+          .insert({
+            user_id: userId,
+            ...values,
+          });
+
+        if (error) showSaveError("as metas", error);
+      }
+    }
+
+    saveGoals().catch((error) => showSaveError("as metas", error));
+  }
+
+  return (
+    <StudyContext.Provider
+      value={{
+        records,
+        addRecord,
+        deleteRecord,
+        essays,
+        addEssay,
+        sessions,
+        toggleSession,
+        addSession,
+        dailyGoal,
+        weeklyGoal,
+        setGoals,
+      }}
+    >
+      {children}
+    </StudyContext.Provider>
+  );
 }
 
-function addMinutesToTime(time: string, minutes: number): string {
-  const [hours, mins] = time.slice(0, 5).split(":").map(Number);
-  const total = (hours * 60 + mins + minutes) % 1440;
-
-  const newHours = Math.floor(total / 60);
-  const newMinutes = total % 60;
-
-  return `${String(newHours).padStart(2, "0")}:${String(newMinutes).padStart(2, "0")}`;
-}
-
-function mapRecord(row: {
-  id: string;
-  study_date: string;
-  subject: string;
-  duration_minutes: number | null;
-  questions_done: number;
-  questions_correct: number;
-}): StudyRecord {
-  return {
-    id: numericId(row.id),
-    date: row.study_date,
-    subject: row.subject,
-    minutes: row.duration_minutes ?? 0,
-    correct: row.questions_correct ?? 0,
-    incorrect: Math.max(
-      0,
-      (row.questions_done ?? 0) - (row.questions_correct ?? 0)
-    ),
-  };
-}
-
-function mapEssay(row: {
-  id: string;
-  theme: string;
-  essay_date: string | null;
-  grade: number | null;
-  essay_text: string | null;
-}): Essay {
-  return {
-    id: numericId(row.id),
+export function useStudy() {
+  const context = useContext(StudyContext);
