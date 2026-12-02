@@ -366,6 +366,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
   }
 
   async function toggleSession(id: number) {
+    console.log("CLIQUE NA SESSÃO:", id);
     const currentUserId = userId;
 
     if (!currentUserId) {
