@@ -37,6 +37,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { useStudy } from "./study-context";
+import { InstallApp } from "@/components/pwa/install-app";
 import { supabase } from "@/integrations/supabase/client";
 import { subjects, scheduleSubjects, summarize, formatHours } from "@/lib/study-data";
 
@@ -551,6 +552,7 @@ export function StudyApp({ view }: { view: View }) {
           </div>
 
           <div className="topbar-actions">
+            <InstallApp />
             {currentUser && (
               <>
                 <span className="demo-tag">Conta conectada</span>

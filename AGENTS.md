@@ -37,3 +37,4 @@ use the editor.
 - Keep demonstration state in StudyProvider in memory only, and calculations in study-data; no demo action may send credentials or data to an external service.
 - The access screen is presentation-only until the existing external account service is connected; never represent demo state as an authenticated session.
 - Define visual tokens and reusable layout styles in src/styles.css so all study screens share the same design system.
+- Generate offline support with vite-plugin-pwa; register it only through the guarded PWA wrapper and cache only the public app shell, never Supabase responses or user data.
