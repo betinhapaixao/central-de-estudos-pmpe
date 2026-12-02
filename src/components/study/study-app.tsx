@@ -37,21 +37,18 @@
               <th>QUESTÕES</th>
               <th>ACERTOS</th>
               <th>APROVEITAMENTO</th>
-             <th>TESTE EXCLUIR</th>
+              <th>AÇÃO</th>
             </tr>
           </thead>
 
           <tbody>
             {shown.map((record) => {
               const total = record.correct + record.incorrect;
+
               const accuracy = total
                 ? Math.round((record.correct / total) * 100)
                 : 0;
-return (
-  <div style={{ color: "red", fontSize: 24 }}>
-    TESTE DA TABELA
-  </div>
-);
+
               return (
                 <tr key={record.id}>
                   <td className="text-muted-foreground">
@@ -60,7 +57,11 @@ return (
                     ).toLocaleDateString("pt-BR")}
                   </td>
 
-                  <td className="font-medium">{record.subject}</td>
+                  <td>
+                    <span className="font-medium">
+                      {record.subject}
+                    </span>
+                  </td>
 
                   <td>
                     <span className="flex items-center gap-2">
@@ -79,13 +80,14 @@ return (
                       {record.correct}
                     </span>
                     <span className="text-muted-foreground">
-                      {" "}
-                      / {total}
+                      {" "}/ {total}
                     </span>
                   </td>
 
                   <td>
-                    <span className="status done">{accuracy}%</span>
+                    <span className="status done">
+                      {accuracy}%
+                    </span>
                   </td>
 
                   <td>
