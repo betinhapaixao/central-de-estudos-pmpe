@@ -1115,168 +1115,167 @@ export function StudyApp({ view }: { view: View }) {
             de dados.
           </DialogDescription>
 
-          <form onSubmit={save} className="form-grid">
-           {(modal === "record" || modal === "session") && (
-  <label className="field full">
-    Disciplina
-    <select name="subject" required>
-      {(modal === "session" ? scheduleSubjects : subjects).map((s) => (
-        <option key={s}>{s}</option>
-      ))}
-    </select>
-  </label>
-)}
-                </select>
-              </label>
-            )}
+        
+<form onSubmit={save} className="form-grid">
+  {(modal === "record" || modal === "session") && (
+    <label className="field full">
+      Disciplina
+      <select name="subject" required>
+        {(modal === "session" ? scheduleSubjects : subjects).map((s) => (
+          <option key={s}>{s}</option>
+        ))}
+      </select>
+    </label>
+  )}
 
-            {(modal === "record" || modal === "essay") && (
-              <label className="field">
-                Data
-                <input
-                  type="date"
-                  name="date"
-                  defaultValue={todayKey}
-                  required
-                />
-              </label>
-            )}
+  {(modal === "record" || modal === "essay") && (
+    <label className="field">
+      Data
+      <input
+        type="date"
+        name="date"
+        defaultValue={todayKey}
+        required
+      />
+    </label>
+  )}
 
-            {modal === "record" && (
-              <>
-                <label className="field">
-                  Tempo estudado (minutos)
-                  <input
-                    name="minutes"
-                    type="number"
-                    min="1"
-                    max="1440"
-                    required
-                    placeholder="60"
-                  />
-                </label>
+  {modal === "record" && (
+    <>
+      <label className="field">
+        Tempo estudado (minutos)
+        <input
+          name="minutes"
+          type="number"
+          min="1"
+          max="1440"
+          required
+          placeholder="60"
+        />
+      </label>
 
-                <label className="field">
-                  Questões corretas
-                  <input
-                    name="correct"
-                    type="number"
-                    min="0"
-                    required
-                    defaultValue="0"
-                  />
-                </label>
+      <label className="field">
+        Questões corretas
+        <input
+          name="correct"
+          type="number"
+          min="0"
+          required
+          defaultValue="0"
+        />
+      </label>
 
-                <label className="field">
-                  Questões incorretas
-                  <input
-                    name="incorrect"
-                    type="number"
-                    min="0"
-                    required
-                    defaultValue="0"
-                  />
-                </label>
-              </>
-            )}
+      <label className="field">
+        Questões incorretas
+        <input
+          name="incorrect"
+          type="number"
+          min="0"
+          required
+          defaultValue="0"
+        />
+      </label>
+    </>
+  )}
 
-            {modal === "essay" && (
-              <>
-                <label className="field">
-                  Nota (0 a 10)
-                  <input
-                    name="score"
-                    type="number"
-                    min="0"
-                    max="10"
-                    step="0.1"
-                    required
-                  />
-                </label>
+  {modal === "essay" && (
+    <>
+      <label className="field">
+        Nota (0 a 10)
+        <input
+          name="score"
+          type="number"
+          min="0"
+          max="10"
+          step="0.1"
+          required
+        />
+      </label>
 
-                <label className="field full">
-                  Tema
-                  <input name="theme" required maxLength={180} />
-                </label>
+      <label className="field full">
+        Tema
+        <input name="theme" required maxLength={180} />
+      </label>
 
-                <label className="field full">
-                  Texto da redação
-                  <textarea name="text" required />
-                </label>
-              </>
-            )}
+      <label className="field full">
+        Texto da redação
+        <textarea name="text" required />
+      </label>
+    </>
+  )}
 
-            {modal === "goal" && (
-              <>
-                <label className="field">
-                  Meta diária (horas)
-                  <input
-                    name="daily"
-                    type="number"
-                    min="0.5"
-                    max="24"
-                    step="0.5"
-                    defaultValue={study.dailyGoal}
-                    required
-                  />
-                </label>
+  {modal === "goal" && (
+    <>
+      <label className="field">
+        Meta diária (horas)
+        <input
+          name="daily"
+          type="number"
+          min="0.5"
+          max="24"
+          step="0.5"
+          defaultValue={study.dailyGoal}
+          required
+        />
+      </label>
 
-                <label className="field">
-                  Meta semanal (horas)
-                  <input
-                    name="weekly"
-                    type="number"
-                    min="0.5"
-                    max="168"
-                    step="0.5"
-                    defaultValue={study.weeklyGoal}
-                    required
-                  />
-                </label>
-              </>
-            )}
+      <label className="field">
+        Meta semanal (horas)
+        <input
+          name="weekly"
+          type="number"
+          min="0.5"
+          max="168"
+          step="0.5"
+          defaultValue={study.weeklyGoal}
+          required
+        />
+      </label>
+    </>
+  )}
 
-            {modal === "session" && (
-              <>
-                <label className="field full">
-                  Dia da semana
-                  <select name="day">
-                    {weekDays.map((day, index) => (
-                      <option value={index} key={day}>
-                        {day}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+  {modal === "session" && (
+    <>
+      <label className="field full">
+        Dia da semana
+        <select name="day">
+          {weekDays.map((day, index) => (
+            <option value={index} key={day}>
+              {day}
+            </option>
+          ))}
+        </select>
+      </label>
 
-                <label className="field">
-                  Início
-                  <input name="start" type="time" required />
-                </label>
+      <label className="field">
+        Início
+        <input name="start" type="time" required />
+      </label>
 
-                <label className="field">
-                  Fim
-                  <input name="end" type="time" required />
-                </label>
-              </>
-            )}
+      <label className="field">
+        Fim
+        <input name="end" type="time" required />
+      </label>
+    </>
+  )}
 
-            <div className="field full flex-row justify-end mt-3">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setModal(null)}
-                disabled={saving}
-              >
-                Cancelar
-              </Button>
+  <div className="field full flex-row justify-end mt-3">
+    <Button
+      type="button"
+      variant="outline"
+      onClick={() => setModal(null)}
+      disabled={saving}
+    >
+      Cancelar
+    </Button>
 
-              <Button type="submit" disabled={saving}>
-                <Check />
-                {saving ? "Salvando..." : "Salvar"}
-              </Button>
-            </div>
-          </form>
+    <Button type="submit" disabled={saving}>
+      <Check />
+      {saving ? "Salvando..." : "Salvar"}
+    </Button>
+  </div>
+</form>
+
         </DialogContent>
       </Dialog>
 
