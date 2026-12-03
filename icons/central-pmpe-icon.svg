@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Central de Estudos PMPE</title>
+  <rect width="512" height="512" fill="#14213D"/>
+  <path d="M256 82 386 134v111c0 88-48 150-130 190-82-40-130-102-130-190V134Z" fill="none" stroke="#D3AA51" stroke-width="18" stroke-linejoin="round"/>
+  <path d="m256 137 12 25 28 4-20 20 5 28-25-13-25 13 5-28-20-20 28-4Z" fill="#D3AA51"/>
+  <path d="M169 234c34-8 63-2 87 17 24-19 53-25 87-17v105c-34-8-63-2-87 17-24-19-53-25-87-17Z" fill="#FFFFFF"/>
+  <path d="M256 251v105M187 259c23-3 41 2 54 12M187 286c23-3 41 2 54 12M271 271c13-10 31-15 54-12M271 298c13-10 31-15 54-12" fill="none" stroke="#14213D" stroke-width="9" stroke-linecap="round"/>
+</svg>
