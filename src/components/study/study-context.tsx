@@ -4,10 +4,13 @@ import {
   useContext,
   useEffect,
   useState,
+  useCallback,
+  useRef,
   type ReactNode,
 } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { StudyRecord } from "@/lib/study-data";
+import { loadQuestionAttempts, type QuestionAttempt } from "@/lib/question-bank-data";
 
 type Essay = {
   id: number;
@@ -27,6 +30,11 @@ type Session = {
 };
 
 type StudyState = {
+  userId: string | null;
+  authReady: boolean;
+  questionAttempts: QuestionAttempt[];
+  questionAttemptsError: string;
+  refreshQuestionAttempts: () => Promise<void>;
   records: StudyRecord[];
   addRecord: (record: Omit<StudyRecord, "id">) => Promise<void>;
   deleteRecord: (recordId: number) => Promise<void>;
@@ -135,6 +143,32 @@ function showSaveError(description: string, error: unknown) {
 export function StudyProvider({ children }: { children: ReactNode }) {
   const [userId, setUserId] = useState<string | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [questionAttempts, setQuestionAttempts] = useState<QuestionAttempt[]>([]);
+  const [questionAttemptsError, setQuestionAttemptsError] = useState("");
+  const currentUserId = useRef(userId);
+  currentUserId.current = userId;
+
+  const refreshQuestionAttempts = useCallback(async () => {
+    if (!userId) return;
+    try {
+      const attempts = await loadQuestionAttempts(userId);
+      if (currentUserId.current !== userId) return;
+      setQuestionAttempts(attempts);
+      setQuestionAttemptsError("");
+    } catch (error) {
+      if (currentUserId.current !== userId) return;
+      setQuestionAttemptsError("Não foi possível atualizar o histórico de questões.");
+      throw error;
+    }
+  }, [userId]);
+
+  useEffect(() => {
+    setQuestionAttempts([]);
+    setQuestionAttemptsError("");
+    if (authReady && userId) {
+      void refreshQuestionAttempts().catch(() => {});
+    }
+  }, [authReady, userId, refreshQuestionAttempts]);
 
   const [records, setRecords] = useState<StudyRecord[]>([]);
   const [essays, setEssays] = useState<Essay[]>([]);
@@ -494,6 +528,11 @@ export function StudyProvider({ children }: { children: ReactNode }) {
   return (
     <StudyContext.Provider
       value={{
+        userId,
+        authReady,
+        questionAttempts,
+        questionAttemptsError,
+        refreshQuestionAttempts,
         records,
         addRecord,
         deleteRecord,

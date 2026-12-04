@@ -38,3 +38,4 @@ use the editor.
 - The access screen is presentation-only until the existing external account service is connected; never represent demo state as an authenticated session.
 - Define visual tokens and reusable layout styles in src/styles.css so all study screens share the same design system.
 - Generate offline support with vite-plugin-pwa; register it only through the guarded PWA wrapper and cache only the public app shell, never Supabase responses or user data.
+- Keep the question bank in QuestionBank, with paginated active reads and owner-scoped attempts in StudyProvider; submit answers only through submit_question_answer and refresh attempts afterward so correction and history stay authoritative.
