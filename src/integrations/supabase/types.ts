@@ -54,6 +54,127 @@ export type Database = {
         }
         Relationships: []
       }
+      question_answers: {
+        Row: {
+          correct_option: string
+          explanation: string
+          question_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          correct_option: string
+          explanation: string
+          question_id: string
+        }
+        Update: {
+          correct_option?: string
+          explanation?: string
+          question_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: true
+            referencedRelation: "question_bank"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      question_attempts: {
+        Row: {
+          answered_at: string
+          id: string
+          is_correct: boolean
+          question_id: string
+          selected_option: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answered_at?: string
+          id?: string
+          is_correct: boolean
+          question_id: string
+          selected_option: string
+          user_id: string
+        }
+        Update: {
+          answered_at?: string
+          id?: string
+          is_correct?: boolean
+          question_id?: string
+          selected_option?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_attempts_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "question_bank"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      question_bank: {
+        Row: {
+          board: string | null
+          created_at: string
+          difficulty: string
+          exam_year: number | null
+          id: string
+          is_active: boolean
+          option_a: string
+          option_b: string
+          option_c: string
+          option_d: string
+          option_e: string
+          source_reference: string | null
+          source_type: string
+          statement: string
+          subject: string
+          topic: string
+        }
+        ComputedFields: never
+        Insert: {
+          board?: string | null
+          created_at?: string
+          difficulty: string
+          exam_year?: number | null
+          id?: string
+          is_active?: boolean
+          option_a: string
+          option_b: string
+          option_c: string
+          option_d: string
+          option_e: string
+          source_reference?: string | null
+          source_type: string
+          statement: string
+          subject: string
+          topic: string
+        }
+        Update: {
+          board?: string | null
+          created_at?: string
+          difficulty?: string
+          exam_year?: number | null
+          id?: string
+          is_active?: boolean
+          option_a?: string
+          option_b?: string
+          option_c?: string
+          option_d?: string
+          option_e?: string
+          source_reference?: string | null
+          source_type?: string
+          statement?: string
+          subject?: string
+          topic?: string
+        }
+        Relationships: []
+      }
       study_goals: {
         Row: {
           daily_hours: number | null
@@ -182,7 +303,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      submit_question_answer: {
+        Args: { p_question_id: string; p_selected_option: string }
+        Returns: {
+          correct_option: string
+          explanation: string
+          is_correct: boolean
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
